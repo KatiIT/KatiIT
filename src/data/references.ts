@@ -18,7 +18,7 @@ export type RefData = {
   origin: Origin;
   country?: Country;
   /** false = nie einbetten (z. B. wenn der Kunde es untersagt). Sonst wird die Einbettbarkeit serverseitig geprüft. */
-  embed: false;
+  embed?: boolean;
 };
 
 export const refData: RefData[] = [
@@ -39,7 +39,7 @@ export const refData: RefData[] = [
 export function frameOrigins(): string[] {
   const out = new Set<string>();
   for (const r of refData) {
-    if (r.embed === false) continue;
+    //if (r.embed === false) continue;
     const h = new URL(r.url).hostname.replace(/^www\./, "");
     out.add(`https://${h}`);
     out.add(`https://www.${h}`);
