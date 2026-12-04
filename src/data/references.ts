@@ -18,7 +18,7 @@ export type RefData = {
   origin: Origin;
   country?: Country;
   /** false = nie einbetten (z. B. wenn der Kunde es untersagt). Sonst wird die Einbettbarkeit serverseitig geprüft. */
-  embed?: boolean;
+  embed: false;
 };
 
 export const refData: RefData[] = [
