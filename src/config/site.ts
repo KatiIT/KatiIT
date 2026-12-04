@@ -20,3 +20,9 @@ export const hasPlaceholder = (value: string) => value.includes("[[");
 
 export const calUrl = `https://cal.com/${site.calLink.replace(/^https?:\/\/cal\.com\//i, "")}`;
 export const calEmbedUrl = `${calUrl}?embed=true&layout=month_view&theme=dark`;
+
+/** Schalter für Bereiche, die vorübergehend ausgeblendet sind. Auf true setzen, um sie wieder anzuzeigen. */
+export const features = {
+  /** Abschnitt „Verstärkung durch mein Team: Niso Web“ in den Referenzen */
+  teamSection: false,
+} as const;
