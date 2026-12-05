@@ -22,6 +22,7 @@ export type RefLabels = {
   categories: Record<RefCategory, string>;
   countries: Record<Country, string>;
   filterAll: string; filterLabel: string; resultsCount: string;
+  preview: { on: string; off: string; consent: string };
   home: string; allRefs: string; breadcrumb: string; client: string; field: string; country: string; implementation: string;
   ask: string; about: string; whatWeDid: string; prev: string; next: string; related: string; relatedLead: string;
   live: {
@@ -186,6 +187,7 @@ export const trust: Record<Locale, TrustCopy> = {
       categories: { health: "Gesundheit & Praxis", beauty: "Beauty & Ästhetik", business: "Unternehmen & Dienstleister", education: "Bildung & Plattformen", shop: "Shop" },
       countries: { ca: "Kanada", ae: "Vereinigte Arabische Emirate" },
       filterAll: "Alle", filterLabel: "Referenzen nach Branche filtern", resultsCount: "Projekte angezeigt",
+      preview: { on: "Live-Vorschau in den Karten laden", off: "Live-Vorschau ausschalten", consent: "Die Vorschauen laden die Kunden-Websites direkt von deren Servern in Ihrem Browser. Dabei wird u. a. Ihre IP-Adresse übertragen, und die Seiten können Cookies setzen. Geladen wird erst nach Ihrem Klick." },
       home: "Start", allRefs: "Alle Referenzen", breadcrumb: "Seitenpfad", client: "Kunde", field: "Branche", country: "Land", implementation: "Umsetzung",
       ask: "Ähnliches Projekt anfragen", about: "Über das Projekt", whatWeDid: "Leistungen im Projekt", prev: "Vorheriges Projekt", next: "Nächstes Projekt",
       related: "Weitere Referenzen", relatedLead: "Weitere Projekte, die Sie interessieren könnten.",
@@ -227,6 +229,7 @@ export const trust: Record<Locale, TrustCopy> = {
       categories: { health: "Health & clinics", beauty: "Beauty & aesthetics", business: "Companies & services", education: "Education & platforms", shop: "Shop" },
       countries: { ca: "Canada", ae: "United Arab Emirates" },
       filterAll: "All", filterLabel: "Filter references by industry", resultsCount: "projects shown",
+      preview: { on: "Load live previews in the cards", off: "Turn live previews off", consent: "The previews load the client websites directly from their servers in your browser. This transmits, among other things, your IP address, and the sites may set cookies. Nothing loads until you click." },
       home: "Home", allRefs: "All references", breadcrumb: "Breadcrumb", client: "Client", field: "Industry", country: "Country", implementation: "Delivery",
       ask: "Request a similar project", about: "About the project", whatWeDid: "Services in this project", prev: "Previous project", next: "Next project",
       related: "More references", relatedLead: "More projects you might find interesting.",

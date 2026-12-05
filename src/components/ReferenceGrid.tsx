@@ -2,11 +2,14 @@
 
 import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
+import type { EmbedState } from "@/lib/embed-check";
 import type { RefCategory, RefLabels, Reference } from "@/i18n/trust";
 import { ReferenceCard } from "./ReferenceCard";
 
-export function ReferenceGrid({ refs, lang, labels }: { refs: Reference[]; lang: Locale; labels: RefLabels }) {
+export function ReferenceGrid({ refs, lang, labels, embedMap }: { refs: Reference[]; lang: Locale; labels: RefLabels; embedMap: Record<string, EmbedState> }) {
   const [cat, setCat] = useState<RefCategory | "all">("all");
+  const [live, setLive] = useState(false);
+  const canPreview = refs.some((r) => embedMap[r.id] !== "no");
 
   const cats = useMemo(() => {
     const counts = new Map<RefCategory, number>();
@@ -32,12 +35,25 @@ export function ReferenceGrid({ refs, lang, labels }: { refs: Reference[]; lang:
           </button>
         ))}
       </div>
+      {canPreview && (
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            aria-pressed={live}
+            onClick={() => setLive((v) => !v)}
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm text-ink transition hover:border-white/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue"
+          >
+            <span aria-hidden="true">{live ? "■" : "▶"}</span> {live ? labels.preview.off : labels.preview.on}
+          </button>
+          {!live && <p className="max-w-2xl text-xs leading-relaxed text-ink-faint">{labels.preview.consent}</p>}
+        </div>
+      )}
       <p className="sr-only" aria-live="polite">{shown.length} {labels.resultsCount}</p>
 
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((r) => (
           <li key={r.id} className="min-w-0">
-            <ReferenceCard r={r} lang={lang} labels={labels} />
+            <ReferenceCard r={r} lang={lang} labels={labels} live={live && embedMap[r.id] !== "no"} />
           </li>
         ))}
       </ul>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Locale } from "@/i18n/config";
 import type { RefLabels, Reference } from "@/i18n/trust";
+import { CardPreview } from "./CardPreview";
 import { RefFlag } from "./RefFlag";
 
 export const initials = (name: string) =>
@@ -13,7 +14,7 @@ export const initials = (name: string) =>
     .join("");
 
 /** Kartenkopf: stilisiertes Browserfenster in der Akzentfarbe des Projekts (keine Screenshots nötig). */
-function Cover({ r, labels }: { r: Reference; labels: RefLabels }) {
+function Cover({ r, labels, live }: { r: Reference; labels: RefLabels; live: boolean }) {
   const bg: CSSProperties = {
     background: `radial-gradient(120% 90% at 15% 0%, ${r.accent}66, transparent 60%), linear-gradient(135deg, ${r.accent}33, #05070d 70%)`,
   };
@@ -32,6 +33,7 @@ function Cover({ r, labels }: { r: Reference; labels: RefLabels }) {
           <div className="mt-3 flex gap-2"><div className="h-6 w-16 rounded-md" style={{ background: r.accent }} /><div className="h-6 w-12 rounded-md border border-white/15" /></div>
         </div>
       </div>
+      {live && <CardPreview url={r.url} title={`${labels.live.frameTitle} ${r.name}`} />}
       <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-space-950/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ink backdrop-blur">
         <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-green opacity-60" /><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-neon-green" /></span>
         {labels.liveBadge}
@@ -46,13 +48,13 @@ function Cover({ r, labels }: { r: Reference; labels: RefLabels }) {
   );
 }
 
-export function ReferenceCard({ r, lang, labels }: { r: Reference; lang: Locale; labels: RefLabels }) {
+export function ReferenceCard({ r, lang, labels, live = false }: { r: Reference; lang: Locale; labels: RefLabels; live?: boolean }) {
   return (
     <article
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-space-900/60 transition duration-500 hover:-translate-y-0.5 hover:border-white/25 focus-within:border-neon-blue/60"
       style={{ ["--accent" as string]: r.accent }}
     >
-      <Cover r={r} labels={labels} />
+      <Cover r={r} labels={labels} live={live} />
       
       <div className="relative flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-[11px] tracking-wide">
