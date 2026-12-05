@@ -22,7 +22,7 @@ export type RefLabels = {
   categories: Record<RefCategory, string>;
   countries: Record<Country, string>;
   filterAll: string; filterLabel: string; resultsCount: string;
-  preview: { on: string; off: string; consent: string };
+  preview: { disabled: string; enable: string };
   home: string; allRefs: string; breadcrumb: string; client: string; field: string; country: string; implementation: string;
   ask: string; about: string; whatWeDid: string; prev: string; next: string; related: string; relatedLead: string;
   live: {
@@ -187,13 +187,13 @@ export const trust: Record<Locale, TrustCopy> = {
       categories: { health: "Gesundheit & Praxis", beauty: "Beauty & Ästhetik", business: "Unternehmen & Dienstleister", education: "Bildung & Plattformen", shop: "Shop" },
       countries: { ca: "Kanada", ae: "Vereinigte Arabische Emirate" },
       filterAll: "Alle", filterLabel: "Referenzen nach Branche filtern", resultsCount: "Projekte angezeigt",
-      preview: { on: "Live-Vorschau in den Karten laden", off: "Live-Vorschau ausschalten", consent: "Die Vorschauen laden die Kunden-Websites direkt von deren Servern in Ihrem Browser. Dabei wird u. a. Ihre IP-Adresse übertragen, und die Seiten können Cookies setzen. Geladen wird erst nach Ihrem Klick." },
+      preview: { disabled: "Die Live-Vorschauen der Kunden-Websites sind ausgeschaltet, bis Sie sie in den Datenschutz-Einstellungen erlauben.", enable: "Einstellungen öffnen" },
       home: "Start", allRefs: "Alle Referenzen", breadcrumb: "Seitenpfad", client: "Kunde", field: "Branche", country: "Land", implementation: "Umsetzung",
       ask: "Ähnliches Projekt anfragen", about: "Über das Projekt", whatWeDid: "Leistungen im Projekt", prev: "Vorheriges Projekt", next: "Nächstes Projekt",
       related: "Weitere Referenzen", relatedLead: "Weitere Projekte, die Sie interessieren könnten.",
       live: {
         title: "Live-Ansicht", load: "Live-Ansicht laden",
-        consent: "Beim Laden wird {host} direkt von dessen Server in Ihrem Browser geöffnet. Dabei wird u. a. Ihre IP-Adresse übertragen, und die Seite kann Cookies setzen. Es gilt die Datenschutzerklärung des Betreibers. Ohne Ihren Klick passiert nichts.",
+        consent: "Beim Laden wird {host} direkt von dessen Server in Ihrem Browser geöffnet. Dabei wird u. a. Ihre IP-Adresse übertragen, und die Seite kann Cookies setzen. Es gilt die Datenschutzerklärung des Betreibers. Ohne Ihre Zustimmung passiert nichts.",
         notEmbeddable: "Diese Website erlaubt keine Einbettung in andere Seiten. Öffnen Sie die Live-Seite in einem neuen Tab.",
         loadHint: "Lädt die Seite nicht oder wirkt abgeschnitten? Öffnen Sie sie in einem neuen Tab.",
         reload: "Neu laden", fullscreen: "Vollbild", exitFullscreen: "Vollbild beenden", open: "In neuem Tab öffnen",
@@ -229,13 +229,13 @@ export const trust: Record<Locale, TrustCopy> = {
       categories: { health: "Health & clinics", beauty: "Beauty & aesthetics", business: "Companies & services", education: "Education & platforms", shop: "Shop" },
       countries: { ca: "Canada", ae: "United Arab Emirates" },
       filterAll: "All", filterLabel: "Filter references by industry", resultsCount: "projects shown",
-      preview: { on: "Load live previews in the cards", off: "Turn live previews off", consent: "The previews load the client websites directly from their servers in your browser. This transmits, among other things, your IP address, and the sites may set cookies. Nothing loads until you click." },
+      preview: { disabled: "Live previews of the client websites are off until you allow them in the privacy settings.", enable: "Open settings" },
       home: "Home", allRefs: "All references", breadcrumb: "Breadcrumb", client: "Client", field: "Industry", country: "Country", implementation: "Delivery",
       ask: "Request a similar project", about: "About the project", whatWeDid: "Services in this project", prev: "Previous project", next: "Next project",
       related: "More references", relatedLead: "More projects you might find interesting.",
       live: {
         title: "Live view", load: "Load live view",
-        consent: "Loading opens {host} directly from its own server in your browser. This transmits, among other things, your IP address, and the site may set cookies. The operator’s privacy policy applies. Nothing happens without your click.",
+        consent: "Loading opens {host} directly from its own server in your browser. This transmits, among other things, your IP address, and the site may set cookies. The operator’s privacy policy applies. Nothing happens without your consent.",
         notEmbeddable: "This website does not allow embedding in other pages. Open the live site in a new tab.",
         loadHint: "Page not loading or looks cut off? Open it in a new tab.",
         reload: "Reload", fullscreen: "Fullscreen", exitFullscreen: "Exit fullscreen", open: "Open in new tab",
