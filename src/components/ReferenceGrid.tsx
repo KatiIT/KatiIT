@@ -4,11 +4,13 @@ import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { EmbedState } from "@/lib/embed-check";
 import type { RefCategory, RefLabels, Reference } from "@/i18n/trust";
+import { useConsent } from "./ConsentProvider";
 import { ReferenceCard } from "./ReferenceCard";
 
 export function ReferenceGrid({ refs, lang, labels, embedMap }: { refs: Reference[]; lang: Locale; labels: RefLabels; embedMap: Record<string, EmbedState> }) {
   const [cat, setCat] = useState<RefCategory | "all">("all");
-  const [live, setLive] = useState(false);
+  const { refsAllowed, openBanner } = useConsent();
+  const live = refsAllowed;
   const canPreview = refs.some((r) => embedMap[r.id] !== "no");
 
   const cats = useMemo(() => {
@@ -35,18 +37,13 @@ export function ReferenceGrid({ refs, lang, labels, embedMap }: { refs: Referenc
           </button>
         ))}
       </div>
-      {canPreview && (
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <button
-            type="button"
-            aria-pressed={live}
-            onClick={() => setLive((v) => !v)}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm text-ink transition hover:border-white/35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue"
-          >
-            <span aria-hidden="true">{live ? "■" : "▶"}</span> {live ? labels.preview.off : labels.preview.on}
+      {canPreview && !refsAllowed && (
+        <p className="mt-5 max-w-2xl text-xs leading-relaxed text-ink-faint">
+          {labels.preview.disabled}{" "}
+          <button type="button" onClick={openBanner} className="text-ink-muted underline underline-offset-4 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue">
+            {labels.preview.enable}
           </button>
-          {!live && <p className="max-w-2xl text-xs leading-relaxed text-ink-faint">{labels.preview.consent}</p>}
-        </div>
+        </p>
       )}
       <p className="sr-only" aria-live="polite">{shown.length} {labels.resultsCount}</p>
 

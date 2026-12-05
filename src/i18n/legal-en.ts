@@ -66,7 +66,7 @@ const privacy: LegalDoc = {
     {
       heading: "5. Live View of Reference Websites",
       paragraphs: [
-        "On the detail pages of the references, the respective client website can be embedded as a live view, and in the reference overview on request as a scaled-down preview. It is embedded only after you have explicitly clicked “Load live view” or “Load live previews in the cards” (Art. 6(1)(a) GDPR). Only then does your browser connect to the server of that website; this transmits, among other things, your IP address, and the website may set cookies or load its own services. The operator of the respective website is responsible for this processing and its privacy policy applies. Without your click, no connection is made; you can instead open the site in a new tab via the link.",
+        "On the detail pages of the references, the respective client website can be embedded as a live view, and in the reference overview as a scaled-down preview. It is embedded only after you have allowed the “Live preview of reference websites” in the privacy notice or explicitly clicked “Load live view” on the detail page (Art. 6(1)(a) GDPR). Only then does your browser connect to the server of that website; this transmits, among other things, your IP address, and the website may set cookies or load its own services. The operator of the respective website is responsible for this processing and its privacy policy applies. Without your consent, no connection is made; you can instead open the site in a new tab via the link. You can change your choice at any time via “Privacy settings” in the footer.",
       ],
     },
     {

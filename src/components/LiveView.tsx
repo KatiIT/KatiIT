@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { EmbedState } from "@/lib/embed-check";
 import type { RefLabels } from "@/i18n/trust";
+import { useConsent } from "./ConsentProvider";
 
 type Device = "desktop" | "tablet" | "mobile";
 const widths: Record<Device, string> = { desktop: "100%", tablet: "820px", mobile: "390px" };
@@ -17,7 +18,9 @@ type Props = { url: string; host: string; name: string; accent: string; embed: E
  * Datenschutz: Die Fremdseite wird erst nach ausdrücklichem Klick geladen.
  */
 export function LiveView({ url, host, name, accent, embed, labels }: Props) {
-  const [loaded, setLoaded] = useState(false);
+  const { refsAllowed } = useConsent();
+  const [clicked, setClicked] = useState(false);
+  const loaded = refsAllowed || clicked;
   const [device, setDevice] = useState<Device>("desktop");
   const [nonce, setNonce] = useState(0);
   const [fs, setFs] = useState(false);
@@ -103,7 +106,7 @@ export function LiveView({ url, host, name, accent, embed, labels }: Props) {
                       {labels.open} <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
-                    <button type="button" onClick={() => setLoaded(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold text-space-950 transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-blue" style={{ background: accent }}>
+                    <button type="button" onClick={() => setClicked(true)} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold text-space-950 transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon-blue" style={{ background: accent }}>
                       <span aria-hidden="true">▶</span> {labels.load}
                     </button>
                   )}
