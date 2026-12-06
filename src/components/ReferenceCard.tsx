@@ -53,7 +53,7 @@ function Cover({ r }: { r: Reference }) {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-space-950/90 via-space-950/10 to-transparent" />
       <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: `linear-gradient(to top, ${r.accent}38, transparent 55%)` }} />
       <span
-        className="absolute bottom-3 left-4 z-10 grid h-12 w-12 place-items-center rounded-2xl bg-white/95 text-base font-semibold shadow-lg ring-1 ring-black/5 transition-transform duration-500 group-hover:-translate-y-1"
+        className="pointer-events-none absolute bottom-3 left-4 z-10 grid h-12 w-12 place-items-center rounded-2xl bg-white/95 text-base font-semibold shadow-lg ring-1 ring-black/5 transition-transform duration-500 group-hover:-translate-y-1"
         style={{ color: r.accent }}
       >
         {initials(r.name)}
@@ -70,7 +70,7 @@ export function ReferenceCard({ r, lang, labels }: { r: Reference; lang: Locale;
     >
       <Cover r={r} />
       
-      <div className="relative flex flex-1 flex-col p-5 sm:p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-[11px] tracking-wide">
           <span className="font-medium" style={{ color: r.accent }}>{r.kind}</span>
           {r.country && (
@@ -82,7 +82,7 @@ export function ReferenceCard({ r, lang, labels }: { r: Reference; lang: Locale;
         </div>
 
         <h3 className="mt-2 text-lg font-semibold leading-snug tracking-tight text-ink transition-colors">
-          <Link href={`/${lang}/references/${r.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+          <Link href={`/${lang}/references/${r.id}`} className="after:absolute after:inset-0 after:z-[1] after:content-[''] focus-visible:outline-none">
             {r.name}
           </Link>
         </h3>
