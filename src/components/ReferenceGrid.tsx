@@ -2,16 +2,11 @@
 
 import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n/config";
-import type { EmbedState } from "@/lib/embed-check";
 import type { RefCategory, RefLabels, Reference } from "@/i18n/trust";
-import { useConsent } from "./ConsentProvider";
 import { ReferenceCard } from "./ReferenceCard";
 
-export function ReferenceGrid({ refs, lang, labels, embedMap }: { refs: Reference[]; lang: Locale; labels: RefLabels; embedMap: Record<string, EmbedState> }) {
+export function ReferenceGrid({ refs, lang, labels }: { refs: Reference[]; lang: Locale; labels: RefLabels }) {
   const [cat, setCat] = useState<RefCategory | "all">("all");
-  const { refsAllowed, openBanner } = useConsent();
-  const live = refsAllowed;
-  const canPreview = refs.some((r) => embedMap[r.id] !== "no");
 
   const cats = useMemo(() => {
     const counts = new Map<RefCategory, number>();
@@ -37,20 +32,12 @@ export function ReferenceGrid({ refs, lang, labels, embedMap }: { refs: Referenc
           </button>
         ))}
       </div>
-      {canPreview && !refsAllowed && (
-        <p className="mt-5 max-w-2xl text-xs leading-relaxed text-ink-faint">
-          {labels.preview.disabled}{" "}
-          <button type="button" onClick={openBanner} className="text-ink-muted underline underline-offset-4 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue">
-            {labels.preview.enable}
-          </button>
-        </p>
-      )}
       <p className="sr-only" aria-live="polite">{shown.length} {labels.resultsCount}</p>
 
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((r) => (
           <li key={r.id} className="min-w-0">
-            <ReferenceCard r={r} lang={lang} labels={labels} live={live && embedMap[r.id] !== "no"} />
+            <ReferenceCard r={r} lang={lang} labels={labels} />
           </li>
         ))}
       </ul>

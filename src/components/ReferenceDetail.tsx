@@ -66,7 +66,7 @@ export function ReferenceDetail({ r, prev, next, related, lang, labels, embed }:
 
       <section aria-labelledby="live-title" className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <h2 id="live-title" className="sr-only">{labels.live.title}</h2>
-        <LiveView url={r.url} host={r.host} name={r.name} accent={r.accent} embed={embed} labels={labels.live} />
+        <LiveView url={r.url} host={r.host} name={r.name} accent={r.accent} embed={embed} labels={labels.live} shot={r.cover ? `/references/${r.id}${r.cover.full ? "-full" : ""}.jpg` : null} />
       </section>
 
       <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6">

@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Locale } from "@/i18n/config";
 import type { RefLabels, Reference } from "@/i18n/trust";
-import { CardPreview } from "./CardPreview";
 import { RefFlag } from "./RefFlag";
 
 export const initials = (name: string) =>
@@ -13,31 +12,46 @@ export const initials = (name: string) =>
     .map((w) => w[0].toUpperCase())
     .join("");
 
-/** Kartenkopf: stilisiertes Browserfenster in der Akzentfarbe des Projekts (keine Screenshots nötig). */
-function Cover({ r, labels, live }: { r: Reference; labels: RefLabels; live: boolean }) {
+/**
+ * Kartenkopf: lokales Vorschaubild der Startseite (kein Fremdserver, kein Scrollen im Bild).
+ * Ohne Bild erscheint ein stilisiertes Browserfenster in der Akzentfarbe.
+ */
+function Cover({ r }: { r: Reference }) {
   const bg: CSSProperties = {
     background: `radial-gradient(120% 90% at 15% 0%, ${r.accent}66, transparent 60%), linear-gradient(135deg, ${r.accent}33, #05070d 70%)`,
   };
   return (
     <div className="relative aspect-[16/10] overflow-hidden" style={bg} aria-hidden="true">
-      <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:28px_28px]" />
-      <div className="absolute inset-x-6 bottom-0 top-8 translate-y-0 overflow-hidden rounded-t-xl border border-b-0 border-white/20 bg-space-950/75 shadow-2xl backdrop-blur-sm transition-transform duration-500 group-hover:-translate-y-1.5">
-        <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
-          <span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-white/25" /><i className="h-1.5 w-1.5 rounded-full bg-white/25" /><i className="h-1.5 w-1.5 rounded-full bg-white/25" /></span>
-          <span className="min-w-0 flex-1 truncate rounded bg-white/[0.07] px-2 py-0.5 text-center font-mono text-[10px] text-ink-faint">{r.host}</span>
-        </div>
-        <div className="space-y-2 p-4">
-          <div className="h-2 w-2/5 rounded-full" style={{ background: `${r.accent}cc` }} />
-          <div className="h-1.5 w-4/5 rounded-full bg-white/10" />
-          <div className="h-1.5 w-3/5 rounded-full bg-white/10" />
-          <div className="mt-3 flex gap-2"><div className="h-6 w-16 rounded-md" style={{ background: r.accent }} /><div className="h-6 w-12 rounded-md border border-white/15" /></div>
-        </div>
-      </div>
-      {live && <CardPreview url={r.url} title={`${labels.live.frameTitle} ${r.name}`} />}
-      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-space-950/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ink backdrop-blur">
-        <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-green opacity-60" /><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-neon-green" /></span>
-        {labels.liveBadge}
-      </span>
+      {r.cover ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`/references/${r.id}.jpg`}
+          alt=""
+          width={1280}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]"
+        />
+      ) : (
+        <>
+          <div className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:28px_28px]" />
+          <div className="absolute inset-x-6 bottom-0 top-8 overflow-hidden rounded-t-xl border border-b-0 border-white/20 bg-space-950/75 shadow-2xl backdrop-blur-sm transition-transform duration-500 group-hover:-translate-y-1.5">
+            <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2">
+              <span className="flex gap-1"><i className="h-1.5 w-1.5 rounded-full bg-white/25" /><i className="h-1.5 w-1.5 rounded-full bg-white/25" /><i className="h-1.5 w-1.5 rounded-full bg-white/25" /></span>
+              <span className="min-w-0 flex-1 truncate rounded bg-white/[0.07] px-2 py-0.5 text-center font-mono text-[10px] text-ink-faint">{r.host}</span>
+            </div>
+            <div className="space-y-2 p-4">
+              <div className="h-2 w-2/5 rounded-full" style={{ background: `${r.accent}cc` }} />
+              <div className="h-1.5 w-4/5 rounded-full bg-white/10" />
+              <div className="h-1.5 w-3/5 rounded-full bg-white/10" />
+              <div className="mt-3 flex gap-2"><div className="h-6 w-16 rounded-md" style={{ background: r.accent }} /><div className="h-6 w-12 rounded-md border border-white/15" /></div>
+            </div>
+          </div>
+        </>
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-space-950/90 via-space-950/10 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: `linear-gradient(to top, ${r.accent}38, transparent 55%)` }} />
       <span
         className="absolute bottom-3 left-4 z-10 grid h-12 w-12 place-items-center rounded-2xl bg-white/95 text-base font-semibold shadow-lg ring-1 ring-black/5 transition-transform duration-500 group-hover:-translate-y-1"
         style={{ color: r.accent }}
@@ -48,13 +62,13 @@ function Cover({ r, labels, live }: { r: Reference; labels: RefLabels; live: boo
   );
 }
 
-export function ReferenceCard({ r, lang, labels, live = false }: { r: Reference; lang: Locale; labels: RefLabels; live?: boolean }) {
+export function ReferenceCard({ r, lang, labels }: { r: Reference; lang: Locale; labels: RefLabels }) {
   return (
     <article
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-space-900/60 transition duration-500 hover:-translate-y-0.5 hover:border-white/25 focus-within:border-neon-blue/60"
       style={{ ["--accent" as string]: r.accent }}
     >
-      <Cover r={r} labels={labels} live={live} />
+      <Cover r={r} />
       
       <div className="relative flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-[11px] tracking-wide">
