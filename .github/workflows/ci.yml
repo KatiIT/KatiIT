@@ -33,6 +33,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Erzeugt die Vorschaubilder der Referenzen (public/references, src/data/covers.ts) direkt vor dem Docker-Build.
+      # Schlägt der Schritt fehl, läuft das Deployment trotzdem weiter (die Karten zeigen dann das stilisierte Fenster).
+      - name: Capture reference previews
+        continue-on-error: true
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+          node scripts/capture-references.mjs
+
       - name: Lowercase repository owner for GHCR
         id: meta
         run: echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
