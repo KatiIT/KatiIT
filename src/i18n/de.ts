@@ -175,7 +175,7 @@ export const de: Dictionary = {
     accept: "Alle erlauben",
     save: "Auswahl speichern",
     calLabel: "Cal.com-Kalender zur Terminbuchung",
-    refsLabel: "Live-Vorschau der Referenz-Websites (Kunden-Websites werden direkt geladen)",
+    refsLabel: "Live-Ansicht auf den Referenz-Detailseiten (Kunden-Websites werden direkt geladen)",
     privacy: "Datenschutzerklärung",
     saved: "Gespeichert",
   },

@@ -1,3 +1,4 @@
+import { covers } from "@/data/covers";
 import { refData, type Country, type Origin, type RefCategory, type RefData } from "@/data/references";
 import type { Locale } from "./config";
 
@@ -9,6 +10,8 @@ export type Reference = RefData & {
   region: string;
   summary: string;
   services: string[];
+  /** Lokales Vorschaubild vorhanden (siehe src/data/covers.ts) */
+  cover?: { full: boolean };
   /** Leere Strings werden auf der Detailseite ausgeblendet. */
   role: string;
   result: string;
@@ -22,13 +25,13 @@ export type RefLabels = {
   categories: Record<RefCategory, string>;
   countries: Record<Country, string>;
   filterAll: string; filterLabel: string; resultsCount: string;
-  preview: { disabled: string; enable: string };
   home: string; allRefs: string; breadcrumb: string; client: string; field: string; country: string; implementation: string;
   ask: string; about: string; whatWeDid: string; prev: string; next: string; related: string; relatedLead: string;
   live: {
     title: string; load: string; consent: string; notEmbeddable: string; loadHint: string; reload: string;
     fullscreen: string; exitFullscreen: string; open: string; devices: string; desktop: string; tablet: string; mobile: string;
     toolbar: string; frameTitle: string;
+    tabPreview: string; tabLive: string; shotHint: string; shotNote: string; liveNote: string;
   };
 };
 
@@ -173,7 +176,7 @@ const textEn: Record<string, Text> = {
   },
 };
 
-const build = (texts: Record<string, Text>): Reference[] => refData.map((b) => ({ ...b, ...texts[b.id] }));
+const build = (texts: Record<string, Text>): Reference[] => refData.map((b) => ({ ...b, ...texts[b.id], cover: covers[b.id] }));
 
 export const trust: Record<Locale, TrustCopy> = {
   de: {
@@ -182,12 +185,11 @@ export const trust: Record<Locale, TrustCopy> = {
     lead: "Eine Auswahl aus meiner Arbeit, von Praxis-Websites bis zu spezialisierten Web-Plattformen. Wählen Sie ein Projekt: Sie sehen Details und können die Website live in einem Browserfenster ansehen. Bei jedem Projekt steht, ob ich es selbst umgesetzt oder im Team erarbeitet habe.",
     labels: {
       role: "Meine Rolle", result: "Ergebnis", tech: "Technik", services: "Leistungen", region: "Region", visit: "Website öffnen", quote: "Kundenstimme",
-      details: "Projekt ansehen", count: "Projekt", liveBadge: "Live-Ansicht",
+      details: "Projekt ansehen", count: "Projekt", liveBadge: "Vorschau",
       origin: { self: "Eigene Umsetzung", team: "Teamprojekt" },
       categories: { health: "Gesundheit & Praxis", beauty: "Beauty & Ästhetik", business: "Unternehmen & Dienstleister", education: "Bildung & Plattformen", shop: "Shop" },
       countries: { ca: "Kanada", ae: "Vereinigte Arabische Emirate" },
       filterAll: "Alle", filterLabel: "Referenzen nach Branche filtern", resultsCount: "Projekte angezeigt",
-      preview: { disabled: "Die Live-Vorschauen der Kunden-Websites sind ausgeschaltet, bis Sie sie in den Datenschutz-Einstellungen erlauben.", enable: "Einstellungen öffnen" },
       home: "Start", allRefs: "Alle Referenzen", breadcrumb: "Seitenpfad", client: "Kunde", field: "Branche", country: "Land", implementation: "Umsetzung",
       ask: "Ähnliches Projekt anfragen", about: "Über das Projekt", whatWeDid: "Leistungen im Projekt", prev: "Vorheriges Projekt", next: "Nächstes Projekt",
       related: "Weitere Referenzen", relatedLead: "Weitere Projekte, die Sie interessieren könnten.",
@@ -198,7 +200,8 @@ export const trust: Record<Locale, TrustCopy> = {
         loadHint: "Lädt die Seite nicht oder wirkt abgeschnitten? Öffnen Sie sie in einem neuen Tab.",
         reload: "Neu laden", fullscreen: "Vollbild", exitFullscreen: "Vollbild beenden", open: "In neuem Tab öffnen",
         devices: "Gerätegröße", desktop: "Desktop", tablet: "Tablet", mobile: "Mobil",
-        toolbar: "Werkzeuge der Live-Ansicht", frameTitle: "Live-Ansicht von",
+        toolbar: "Werkzeuge der Ansicht", frameTitle: "Live-Ansicht von",
+        tabPreview: "Vorschau", tabLive: "Live", shotHint: "Startseite, zum Durchblättern scrollen", shotNote: "Vorschaubild der Startseite. Die Live-Ansicht zeigt den aktuellen Stand.", liveNote: "Live-Ansicht der Kunden-Website",
       },
     },
     quote: "",
@@ -224,12 +227,11 @@ export const trust: Record<Locale, TrustCopy> = {
     lead: "Selected work from clinic websites to specialised web platforms. Choose a project to see details and view the website live in a browser window. Each project states whether I delivered it myself or worked on it in a team.",
     labels: {
       role: "My role", result: "Outcome", tech: "Tech stack", services: "Services", region: "Region", visit: "Open website", quote: "Client feedback",
-      details: "View project", count: "Project", liveBadge: "Live view",
+      details: "View project", count: "Project", liveBadge: "Preview",
       origin: { self: "Delivered personally", team: "Team project" },
       categories: { health: "Health & clinics", beauty: "Beauty & aesthetics", business: "Companies & services", education: "Education & platforms", shop: "Shop" },
       countries: { ca: "Canada", ae: "United Arab Emirates" },
       filterAll: "All", filterLabel: "Filter references by industry", resultsCount: "projects shown",
-      preview: { disabled: "Live previews of the client websites are off until you allow them in the privacy settings.", enable: "Open settings" },
       home: "Home", allRefs: "All references", breadcrumb: "Breadcrumb", client: "Client", field: "Industry", country: "Country", implementation: "Delivery",
       ask: "Request a similar project", about: "About the project", whatWeDid: "Services in this project", prev: "Previous project", next: "Next project",
       related: "More references", relatedLead: "More projects you might find interesting.",
@@ -240,7 +242,8 @@ export const trust: Record<Locale, TrustCopy> = {
         loadHint: "Page not loading or looks cut off? Open it in a new tab.",
         reload: "Reload", fullscreen: "Fullscreen", exitFullscreen: "Exit fullscreen", open: "Open in new tab",
         devices: "Device size", desktop: "Desktop", tablet: "Tablet", mobile: "Mobile",
-        toolbar: "Live view tools", frameTitle: "Live view of",
+        toolbar: "View tools", frameTitle: "Live view of",
+        tabPreview: "Preview", tabLive: "Live", shotHint: "Homepage, scroll to browse", shotNote: "Preview image of the homepage. The live view shows the current state.", liveNote: "Live view of the client website",
       },
     },
     quote: "",
