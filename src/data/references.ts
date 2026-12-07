@@ -1,6 +1,5 @@
 /**
- * Sprachunabhängige Daten der Referenzen. Wird auch von next.config.ts gelesen (CSP frame-src),
- * deshalb keine Pfad-Aliase (@/…) und keine Importe aus der App.
+ * Sprachunabhängige Daten der Referenzen (Texte stehen in src/i18n/trust.ts).
  */
 export type Origin = "self" | "team";
 export type Country = "ca" | "ae";
@@ -17,8 +16,6 @@ export type RefData = {
   category: RefCategory;
   origin: Origin;
   country?: Country;
-  /** false = nie einbetten (z. B. wenn der Kunde es untersagt). Sonst wird die Einbettbarkeit serverseitig geprüft. */
-  embed?: boolean;
 };
 
 export const refData: RefData[] = [
@@ -34,15 +31,3 @@ export const refData: RefData[] = [
   { id: "universal-truck", name: "Universal Truck", url: "https://ut.nisoweb.com/", host: "ut.nisoweb.com", accent: "#0439FF", category: "business", origin: "team", country: "ae" },
   { id: "york-wellness-aesthetics", name: "York Wellness Aesthetics", url: "https://www.yorkwellnessaesthetics.ca/", host: "yorkwellnessaesthetics.ca", accent: "#FFC03B", category: "beauty", origin: "team", country: "ca" },
 ];
-
-/** Alle Origins, die in einem Iframe geladen werden dürfen (apex + www, weil Weiterleitungen ebenfalls der CSP unterliegen). */
-export function frameOrigins(): string[] {
-  const out = new Set<string>();
-  for (const r of refData) {
-    if (r.embed === false) continue;
-    const h = new URL(r.url).hostname.replace(/^www\./, "");
-    out.add(`https://${h}`);
-    out.add(`https://www.${h}`);
-  }
-  return [...out];
-}

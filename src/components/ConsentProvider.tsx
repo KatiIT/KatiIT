@@ -6,10 +6,9 @@ import { createContext, useCallback, useContext, useMemo, useState, useSyncExter
  * Cookie-freies Consent-Konzept:
  * - Es werden keinerlei Cookies gesetzt.
  * - Die Auswahl liegt im localStorage (nur lokal, wird nirgends übertragen).
- * - Optionale externe Inhalte, jeweils erst nach Einwilligung geladen:
- *   Cal.com (iframe) und die Live-Vorschau der Referenz-Websites (iframes).
+ * - Einziger optionaler Dienst: Cal.com (iframe), erst nach Einwilligung geladen.
  */
-export type ConsentChoice = "unset" | "essential" | "calcom" | "refs" | "all";
+export type ConsentChoice = "unset" | "essential" | "calcom";
 
 const STORAGE_KEY = "katiit:consent:v1";
 const listeners = new Set<() => void>();
@@ -19,11 +18,8 @@ function readChoice(): ConsentChoice {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return memoryChoice;
-    const parsed = JSON.parse(raw) as { calcom?: boolean; refs?: boolean };
-    if (parsed.calcom && parsed.refs) return "all";
-    if (parsed.calcom) return "calcom";
-    if (parsed.refs) return "refs";
-    return "essential";
+    const parsed = JSON.parse(raw) as { calcom?: boolean };
+    return parsed.calcom ? "calcom" : "essential";
   } catch {
     return memoryChoice;
   }
@@ -32,7 +28,7 @@ function readChoice(): ConsentChoice {
 function writeChoice(choice: Exclude<ConsentChoice, "unset">) {
   memoryChoice = choice;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ calcom: choice === "calcom" || choice === "all", refs: choice === "refs" || choice === "all", ts: new Date().toISOString() }));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ calcom: choice === "calcom", ts: new Date().toISOString() }));
   } catch {
     /* Speicher blockiert: Auswahl gilt nur für diese Sitzung */
   }
@@ -62,14 +58,10 @@ type ConsentContextValue = {
   choice: ConsentChoice;
   /** true, sobald Cal.com geladen werden darf (dauerhaft oder einmalig) */
   calAllowed: boolean;
-  /** true, wenn die Live-Vorschau der Referenz-Websites automatisch geladen werden darf */
-  refsAllowed: boolean;
   bannerOpen: boolean;
   openBanner: () => void;
   decide: (choice: Exclude<ConsentChoice, "unset">) => void;
   allowCalOnce: () => void;
-  /** Cal.com dauerhaft erlauben, ohne die Auswahl zur Referenz-Vorschau zu ändern */
-  allowCalAlways: () => void;
   revokeCal: () => void;
 };
 
@@ -89,17 +81,14 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   const value = useMemo<ConsentContextValue>(
     () => ({
       choice,
-      calAllowed: choice === "calcom" || choice === "all" || onceAllowed,
-      refsAllowed: choice === "refs" || choice === "all",
+      calAllowed: choice === "calcom" || onceAllowed,
       bannerOpen: choice === "unset" || reopened,
       openBanner: () => setReopened(true),
       decide,
       allowCalOnce: () => setOnceAllowed(true),
-      allowCalAlways: () => decide(choice === "refs" || choice === "all" ? "all" : "calcom"),
       revokeCal: () => {
         setOnceAllowed(false);
         if (choice === "calcom") writeChoice("essential");
-        else if (choice === "all") writeChoice("refs");
         else if (choice === "unset") clearChoice();
       },
     }),

@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ReferenceDetail } from "@/components/ReferenceDetail";
-import { site } from "@/config/site";
 import { refData } from "@/data/references";
 import { isLocale, locales } from "@/i18n/config";
 import { trust } from "@/i18n/trust";
-import { checkEmbeddable } from "@/lib/embed-check";
 
 export const dynamicParams = false;
-/** Die Einbettbarkeit der Kundenseiten wird täglich neu geprüft. */
-export const revalidate = 86400;
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => refData.map((r) => ({ lang, slug: r.id })));
@@ -43,6 +39,5 @@ export default async function ReferenceRoute({ params }: P) {
   const next = t.refs[(i + 1) % n];
   const others = t.refs.filter((x) => x.id !== r.id);
   const related = [...others.filter((x) => x.category === r.category), ...others.filter((x) => x.category !== r.category)].slice(0, 3);
-  const embed = r.embed === false ? "no" : await checkEmbeddable(r.url, new URL(site.url).host);
-  return <ReferenceDetail r={r} prev={prev} next={next} related={related} lang={lang} labels={t.labels} embed={embed} />;
+  return <ReferenceDetail r={r} prev={prev} next={next} related={related} lang={lang} labels={t.labels} />;
 }

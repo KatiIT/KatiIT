@@ -1,5 +1,8 @@
 /**
- * Welche Referenzen ein lokales Vorschaubild haben (public/references/<id>.jpg, optional <id>-full.jpg).
+ * Lokale Vorschaubilder der Referenzen (public/references):
+ *   <id>.jpg        Startseite oben (Karte + Hero der Detailseite)
+ *   <id>-<n>.jpg    weitere Ausschnitte (Galerie), n = 1…shots.length
  * Wird von scripts/capture-references.mjs automatisch neu geschrieben.
  */
-export const covers: Record<string, { full: boolean }> = {};
+export type Cover = { shots: { caption: string }[] };
+export const covers: Record<string, Cover> = {};

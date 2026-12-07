@@ -1,15 +1,14 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Locale } from "@/i18n/config";
-import type { EmbedState } from "@/lib/embed-check";
 import type { RefLabels, Reference } from "@/i18n/trust";
-import { LiveView } from "./LiveView";
+import { BrowserShot } from "./BrowserShot";
 import { RefFlag } from "./RefFlag";
 import { ReferenceCard, initials } from "./ReferenceCard";
 
-type Props = { r: Reference; prev: Reference; next: Reference; related: Reference[]; lang: Locale; labels: RefLabels; embed: EmbedState };
+type Props = { r: Reference; prev: Reference; next: Reference; related: Reference[]; lang: Locale; labels: RefLabels };
 
-export function ReferenceDetail({ r, prev, next, related, lang, labels, embed }: Props) {
+export function ReferenceDetail({ r, prev, next, related, lang, labels }: Props) {
   const rows = ([[labels.role, r.role], [labels.result, r.result], [labels.tech, r.tech]] as const).filter(([, v]) => v);
   const vars = { ["--accent" as string]: r.accent } as CSSProperties;
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue";
@@ -64,9 +63,13 @@ export function ReferenceDetail({ r, prev, next, related, lang, labels, embed }:
         </div>
       </section>
 
-      <section aria-labelledby="live-title" className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id="live-title" className="sr-only">{labels.live.title}</h2>
-        <LiveView url={r.url} host={r.host} name={r.name} accent={r.accent} embed={embed} labels={labels.live} shot={r.cover ? `/references/${r.id}${r.cover.full ? "-full" : ""}.jpg` : null} />
+      <section className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="relative">
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-x-10 -top-20 h-60 opacity-40 blur-[90px]" style={{ background: `radial-gradient(closest-side, ${r.accent}, transparent)` }} />
+          <div className="relative">
+            <BrowserShot src={r.cover ? `/references/${r.id}.jpg` : null} host={r.host} accent={r.accent} alt={`${labels.frameLabel} ${r.name}`} priority />
+          </div>
+        </div>
       </section>
 
       <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6">
@@ -97,6 +100,24 @@ export function ReferenceDetail({ r, prev, next, related, lang, labels, embed }:
           </div>
         </div>
       </section>
+
+      {r.cover && r.cover.shots.length > 0 && (
+        <section aria-labelledby="gallery-title" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+          <h2 id="gallery-title" className="text-2xl font-semibold tracking-tight">{labels.gallery}</h2>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+            {r.cover.shots.map((s, i) => (
+              <li key={i} className="min-w-0">
+                <figure className="overflow-hidden rounded-2xl border border-white/10 bg-space-900/40 sm:last:odd:col-span-2">
+                  <div className="p-5 sm:p-8" style={{ background: `radial-gradient(100% 80% at 50% 0%, ${r.accent}30, transparent 70%)` }}>
+                    <BrowserShot src={`/references/${r.id}-${i + 1}.jpg`} host={r.host} accent={r.accent} alt={s.caption || `${labels.frameLabel} ${r.name}`} variant="compact" />
+                  </div>
+                  {s.caption && <figcaption className="bg-space-900/60 px-4 py-3 text-xs text-ink-faint" dir="auto">{s.caption}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <nav aria-label={labels.related} className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-4 sm:grid-cols-2">
