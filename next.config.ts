@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
-import { frameOrigins } from "./src/data/references";
 
 const isDev = process.env.NODE_ENV !== "production";
 
 /**
  * CSP: Next.js benötigt für Hydration inline-Skripte ('unsafe-inline').
  * Für eine strengere Policy mit Nonces siehe README (Abschnitt „CSP härten“).
- * Externe Ressourcen: Cal.com und die Referenz-Websites (frame-src), jeweils erst nach Klick bzw. Einwilligung geladen.
+ * Externe Ressourcen: ausschließlich Cal.com (frame-src), und erst nach Einwilligung geladen.
  */
 const csp = [
   "default-src 'self'",
@@ -15,7 +14,7 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
-  `frame-src https://cal.com https://app.cal.com ${frameOrigins().join(" ")}`,
+  "frame-src https://cal.com https://app.cal.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

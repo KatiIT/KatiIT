@@ -64,13 +64,7 @@ const privacy: LegalDoc = {
       ],
     },
     {
-      heading: "5. Live View of Reference Websites",
-      paragraphs: [
-        "On the detail pages of the references, the respective client website can be embedded as a live view. The reference overview and the preview view of the detail pages use only images stored on this server; no data is transmitted to third parties. The actual website is embedded only after you have allowed the “Live view on the reference detail pages” in the privacy notice or explicitly clicked “Load live view” on the detail page (Art. 6(1)(a) GDPR). Only then does your browser connect to the server of that website; this transmits, among other things, your IP address, and the website may set cookies or load its own services. The operator of the respective website is responsible for this processing and its privacy policy applies. Without your consent, no connection is made; you can instead open the site in a new tab via the link. You can change your choice at any time via “Privacy settings” in the footer.",
-      ],
-    },
-    {
-      heading: "6. Your Rights as a Data Subject",
+      heading: "5. Your Rights as a Data Subject",
       paragraphs: [
         "Under the GDPR, you have in particular the right of access, rectification, erasure, restriction of processing, data portability, and objection to processing (Arts. 15–21 GDPR), as well as the right to withdraw any consent given with effect for the future. You also have the right to lodge a complaint with a competent data protection supervisory authority.",
       ],

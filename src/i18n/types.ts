@@ -87,9 +87,6 @@ export type Dictionary = {
     text: string;
     essential: string;
     accept: string;
-    save: string;
-    calLabel: string;
-    refsLabel: string;
     privacy: string;
     saved: string;
   };

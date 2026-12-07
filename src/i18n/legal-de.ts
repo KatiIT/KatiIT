@@ -64,13 +64,7 @@ const privacy: LegalDoc = {
       ],
     },
     {
-      heading: "5. Live-Ansicht von Referenz-Websites",
-      paragraphs: [
-        "Auf den Detailseiten der Referenzen kann die jeweilige Kunden-Website als Live-Ansicht eingebettet werden. Die Referenzübersicht und die Vorschau-Ansicht der Detailseiten verwenden ausschließlich auf diesem Server gespeicherte Bilder; dabei werden keine Daten an Dritte übertragen. Die Einbettung der echten Website erfolgt erst, nachdem Sie im Datenschutz-Hinweis die „Live-Ansicht auf den Referenz-Detailseiten“ erlaubt oder auf der Detailseite ausdrücklich auf „Live-Ansicht laden“ geklickt haben (Art. 6 Abs. 1 lit. a DSGVO). Erst dann stellt Ihr Browser eine Verbindung zum Server der jeweiligen Website her; dabei wird u. a. Ihre IP-Adresse übertragen, und die Website kann Cookies setzen oder eigene Dienste nachladen. Für diese Verarbeitung ist der Betreiber der jeweiligen Website verantwortlich, es gilt dessen Datenschutzerklärung. Ohne Ihre Einwilligung findet keine Verbindung statt; Sie können die Seite stattdessen über den Link in einem neuen Tab öffnen. Ihre Auswahl können Sie jederzeit über „Datenschutz-Einstellungen“ im Footer ändern.",
-      ],
-    },
-    {
-      heading: "6. Ihre Rechte als betroffene Person",
+      heading: "5. Ihre Rechte als betroffene Person",
       paragraphs: [
         "Sie haben im Rahmen der DSGVO insbesondere das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen die Verarbeitung (Art. 15–21 DSGVO) und das Recht auf Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft. Zudem steht Ihnen ein Beschwerderecht bei einer zuständigen Datenschutz-Aufsichtsbehörde zu.",
       ],

@@ -8,15 +8,9 @@ import type { Dictionary } from "@/i18n/types";
 import type { Locale } from "@/i18n/config";
 
 export function ConsentBanner({ dict, lang }: { dict: Dictionary["consent"]; lang: Locale }) {
-  const { bannerOpen, decide, choice } = useConsent();
-  const [cal, setCal] = useState(false);
-  const [refs, setRefs] = useState(false);
+  const { bannerOpen, decide } = useConsent();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  useEffect(() => {
-    setCal(choice === "calcom" || choice === "all");
-    setRefs(choice === "refs" || choice === "all");
-  }, [choice, bannerOpen]);
 
   const btn =
     "inline-flex min-h-11 flex-1 items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 text-sm font-medium text-ink transition hover:border-white/30 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon-blue";
@@ -38,25 +32,11 @@ export function ConsentBanner({ dict, lang }: { dict: Dictionary["consent"]; lan
             {dict.title}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">{dict.text}</p>
-          <fieldset className="mt-4 space-y-2">
-            <legend className="sr-only">{dict.title}</legend>
-            <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-muted">
-              <input type="checkbox" checked={cal} onChange={(e) => setCal(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-neon-blue,#4da3ff)]" />
-              <span>{dict.calLabel}</span>
-            </label>
-            <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-muted">
-              <input type="checkbox" checked={refs} onChange={(e) => setRefs(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[var(--color-neon-blue,#4da3ff)]" />
-              <span>{dict.refsLabel}</span>
-            </label>
-          </fieldset>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <button type="button" className={btn} onClick={() => decide("essential")}>
               {dict.essential}
             </button>
-            <button type="button" className={btn} onClick={() => decide(cal && refs ? "all" : cal ? "calcom" : refs ? "refs" : "essential")}>
-              {dict.save}
-            </button>
-            <button type="button" className={btn} onClick={() => decide("all")}>
+            <button type="button" className={btn} onClick={() => decide("calcom")}>
               {dict.accept}
             </button>
           </div>

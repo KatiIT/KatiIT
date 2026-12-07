@@ -9,7 +9,7 @@ import { useConsent } from "./ConsentProvider";
  * Vorher findet keine Verbindung zu cal.com statt (auch kein Preload / Prefetch).
  */
 export function CalEmbed({ dict }: { dict: Dictionary["audit"]["gate"] }) {
-  const { calAllowed, allowCalOnce, allowCalAlways, revokeCal } = useConsent();
+  const { calAllowed, decide, allowCalOnce, revokeCal } = useConsent();
   const unconfigured = !site.calLink || hasPlaceholder(site.calLink);
 
   if (calAllowed) {
@@ -54,7 +54,7 @@ export function CalEmbed({ dict }: { dict: Dictionary["audit"]["gate"] }) {
         <button type="button" onClick={allowCalOnce} className={`${btn} border-neon-blue/60 bg-neon-blue/15 text-ink hover:bg-neon-blue/25`}>
           {dict.once}
         </button>
-        <button type="button" onClick={allowCalAlways} className={`${btn} border-white/15 bg-white/5 text-ink hover:bg-white/10`}>
+        <button type="button" onClick={() => decide("calcom")} className={`${btn} border-white/15 bg-white/5 text-ink hover:bg-white/10`}>
           {dict.always}
         </button>
       </div>
