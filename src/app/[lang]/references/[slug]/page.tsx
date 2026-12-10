@@ -4,11 +4,13 @@ import { ReferenceDetail } from "@/components/ReferenceDetail";
 import { refData } from "@/data/references";
 import { isLocale, locales } from "@/i18n/config";
 import { trust } from "@/i18n/trust";
+import { filterLiveReferences } from "@/lib/healthCheck";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return locales.flatMap((lang) => refData.map((r) => ({ lang, slug: r.id })));
+export async function generateStaticParams() {
+  const liveRefs = await filterLiveReferences(refData);
+  return locales.flatMap((lang) => liveRefs.map((r) => ({ lang, slug: r.id })));
 }
 
 type P = { params: Promise<{ lang: string; slug: string }> };
@@ -16,7 +18,8 @@ type P = { params: Promise<{ lang: string; slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isLocale(lang)) return {};
-  const r = trust[lang].refs.find((x) => x.id === slug);
+  const liveRefs = await filterLiveReferences(trust[lang].refs);
+  const r = liveRefs.find((x) => x.id === slug);
   if (!r) return {};
   const title = `${r.name}: ${r.kind}`;
   return {
@@ -31,13 +34,14 @@ export default async function ReferenceRoute({ params }: P) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
   const t = trust[lang];
-  const i = t.refs.findIndex((x) => x.id === slug);
+  const liveRefs = await filterLiveReferences(t.refs);
+  const i = liveRefs.findIndex((x) => x.id === slug);
   if (i < 0) notFound();
-  const r = t.refs[i];
-  const n = t.refs.length;
-  const prev = t.refs[(i - 1 + n) % n];
-  const next = t.refs[(i + 1) % n];
-  const others = t.refs.filter((x) => x.id !== r.id);
+  const r = liveRefs[i];
+  const n = liveRefs.length;
+  const prev = liveRefs[(i - 1 + n) % n];
+  const next = liveRefs[(i + 1) % n];
+  const others = liveRefs.filter((x) => x.id !== r.id);
   const related = [...others.filter((x) => x.category === r.category), ...others.filter((x) => x.category !== r.category)].slice(0, 3);
   return <ReferenceDetail r={r} prev={prev} next={next} related={related} lang={lang} labels={t.labels} />;
 }
