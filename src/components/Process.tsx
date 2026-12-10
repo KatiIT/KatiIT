@@ -16,6 +16,13 @@ export function Process({ dict }: { dict: Dictionary["process"] }) {
               <span className="font-mono text-xs" style={{ color: accents[i] }}>
                 0{i + 1}
               </span>
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-blue-500/10 dark:from-purple-900/20 dark:to-blue-900/20" />
+              <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="bg-purple-500/20 dark:bg-purple-900/30 rounded-lg" />
+                <div className="bg-blue-500/20 dark:bg-blue-900/30 rounded-lg" />
+                <div className="bg-green-500/20 dark:bg-green-900/30 rounded-lg" />
+                <div className="bg-yellow-500/20 dark:bg-yellow-900/30 rounded-lg" />
+              </div>
               <h3 className="mt-3 text-lg font-semibold text-ink">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-muted">{s.text}</p>
               <span aria-hidden="true" className="absolute inset-x-6 top-0 h-px" style={{ background: `linear-gradient(to right, transparent, ${accents[i]}, transparent)` }} />
